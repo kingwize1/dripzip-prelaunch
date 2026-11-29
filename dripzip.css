@@ -491,15 +491,17 @@ body {
   color: var(--dz-ink-muted);
 }
 
-/* Hero Real-Product Interactive Gallery */
+/* Hero Real-Product Interactive Gallery & 9:16 Campaign Film Stage */
 .dz-hero-media {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  align-items: center;
 }
 
 .dz-gallery-stage {
   position: relative;
+  width: 100%;
   border-radius: 24px;
   overflow: hidden;
   background: #ede3d4;
@@ -509,6 +511,57 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.dz-gallery-stage.is-commercial {
+  max-width: 390px;
+  aspect-ratio: 9 / 16;
+  background: #0d0e10;
+  border: 1.5px solid rgba(82, 197, 207, 0.35);
+  box-shadow: 0 28px 68px -18px rgba(15, 22, 26, 0.55), 0 0 0 1px rgba(82, 197, 207, 0.14);
+}
+
+.dz-hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #0d0e10;
+}
+
+.dz-sound-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(82, 197, 207, 0.55);
+  background: rgba(15, 19, 22, 0.82);
+  color: #e8fafc;
+  font-family: var(--dz-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.dz-sound-btn:hover {
+  background: rgba(82, 197, 207, 0.28);
+  transform: translateY(-1px);
+}
+
+.dz-sound-btn.is-unmuted {
+  background: var(--dz-aqua);
+  color: #102024;
+  border-color: var(--dz-aqua);
+}
+
+.dz-gallery-stage.is-commercial .dz-gallery-caption-bar {
+  bottom: 54px;
+  background: rgba(14, 16, 19, 0.72);
+  pointer-events: none;
 }
 
 .dz-gallery-img {
@@ -561,9 +614,18 @@ body {
 }
 
 .dz-gallery-thumbs {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
+}
+
+.dz-gallery-thumbs-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.dz-thumb-film span {
+  color: var(--dz-terra) !important;
 }
 
 .dz-thumb {
@@ -2026,8 +2088,12 @@ body {
   .dz-cta-dock {
     grid-template-columns: 1fr;
   }
-  .dz-gallery-thumbs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .dz-gallery-thumbs,
+  .dz-gallery-thumbs-7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dz-gallery-stage.is-commercial {
+    max-width: 100%;
   }
   .dz-video-meta {
     flex-direction: column;

@@ -8,6 +8,13 @@
 
 import { el } from "../dom.js";
 
+const HERO_COMMERCIAL = {
+  src: "./assets/videos/dripzip-commercial-9x16.mp4",
+  poster: "./assets/videos/dripzip-commercial-9x16-poster.jpg",
+  tag: "OFFICIAL 14S CAMPAIGN FILM · 9:16",
+  caption: "14-second DripZip launch commercial featuring the real DripZip bottle with original cinematic score & sound design. Tap Sound On to listen.",
+};
+
 const GALLERY_ITEMS = [
   {
     src: "./assets/images/hero-bottle.jpg",
@@ -163,50 +170,126 @@ export function renderPrelaunch(step, ctrl) {
     ]),
   ]);
 
-  /* ---------- 2. Hero Section + Interactive Gallery + 3 Side-by-Side CTAs ---------- */
-  let activeGalleryIdx = 0;
+  /* ---------- 2. Hero Section + 14s 9:16 Hero Commercial + Interactive Gallery + 3 CTAs ---------- */
+  const heroVideo = el("video", {
+    src: HERO_COMMERCIAL.src,
+    poster: HERO_COMMERCIAL.poster,
+    class: "dz-hero-video",
+    autoplay: true,
+    muted: true,
+    loop: true,
+    playsinline: true,
+    controls: true,
+    preload: "auto",
+  });
+  // Ensure muted attribute is strictly set for reliable autoplay across mobile/desktop browsers
+  heroVideo.muted = true;
+
+  const soundToggleBtn = el("button", {
+    type: "button",
+    class: "dz-sound-btn",
+    text: "🔇 Tap For Sound",
+    "aria-label": "Toggle commercial audio",
+    onclick: () => {
+      heroVideo.muted = !heroVideo.muted;
+      if (!heroVideo.muted && heroVideo.paused) {
+        void heroVideo.play().catch(() => {});
+      }
+      soundToggleBtn.textContent = heroVideo.muted ? "🔇 Tap For Sound" : "🔊 Sound On";
+      soundToggleBtn.classList.toggle("is-unmuted", !heroVideo.muted);
+    },
+  });
+
   const heroMainImg = el("img", {
     src: GALLERY_ITEMS[0].src,
     alt: GALLERY_ITEMS[0].caption,
-    class: "dz-gallery-img",
+    class: "dz-gallery-img is-hidden",
     loading: "eager",
   });
-  const heroImgTag = el("span", { class: "dz-gallery-tag", text: GALLERY_ITEMS[0].tag });
-  const heroImgCap = el("p", { class: "dz-gallery-cap", text: GALLERY_ITEMS[0].caption });
+  const heroImgTag = el("span", { class: "dz-gallery-tag", text: HERO_COMMERCIAL.tag });
+  const heroImgCap = el("p", { class: "dz-gallery-cap", text: HERO_COMMERCIAL.caption });
+  const galleryStage = el("div", { class: "dz-gallery-stage is-commercial" }, [
+    heroImgTag,
+    soundToggleBtn,
+    heroVideo,
+    heroMainImg,
+    el("div", { class: "dz-gallery-caption-bar" }, [heroImgCap]),
+  ]);
+
   const thumbButtons = [];
 
+  function showCommercial() {
+    galleryStage.classList.add("is-commercial");
+    heroVideo.classList.remove("is-hidden");
+    soundToggleBtn.classList.remove("is-hidden");
+    heroMainImg.classList.add("is-hidden");
+    heroImgTag.textContent = HERO_COMMERCIAL.tag;
+    heroImgCap.textContent = HERO_COMMERCIAL.caption;
+    void heroVideo.play().catch(() => {});
+    thumbButtons.forEach((b, i) => {
+      b.classList.toggle("is-active", i === 0);
+      b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    });
+  }
+
   function setGallery(idx) {
-    activeGalleryIdx = idx;
     const item = GALLERY_ITEMS[idx];
+    galleryStage.classList.remove("is-commercial");
+    heroVideo.pause();
+    heroVideo.classList.add("is-hidden");
+    soundToggleBtn.classList.add("is-hidden");
+    heroMainImg.classList.remove("is-hidden");
     heroMainImg.src = item.src;
     heroMainImg.alt = item.caption;
     heroMainImg.classList.toggle("is-contain", Boolean(item.contain));
     heroImgTag.textContent = item.tag;
     heroImgCap.textContent = item.caption;
-    thumbButtons.forEach((b, i) => b.classList.toggle("is-active", i === idx));
+    thumbButtons.forEach((b, i) => {
+      b.classList.toggle("is-active", i === idx + 1);
+      b.setAttribute("aria-selected", i === idx + 1 ? "true" : "false");
+    });
   }
+
+  const filmThumb = el(
+    "button",
+    {
+      type: "button",
+      class: "dz-thumb dz-thumb-film is-active",
+      role: "tab",
+      "aria-selected": "true",
+      onclick: () => showCommercial(),
+    },
+    [
+      el("img", { src: HERO_COMMERCIAL.poster, alt: "14s Campaign Film", loading: "eager" }),
+      el("span", { text: "▶ 14s Film" }),
+    ],
+  );
+  thumbButtons.push(filmThumb);
 
   const thumbStrip = el(
     "div",
-    { class: "dz-gallery-thumbs", role: "tablist", "aria-label": "Product mockup angles" },
-    GALLERY_ITEMS.map((item, idx) => {
-      const btn = el(
-        "button",
-        {
-          type: "button",
-          class: `dz-thumb${idx === 0 ? " is-active" : ""}`,
-          role: "tab",
-          "aria-selected": idx === 0 ? "true" : "false",
-          onclick: () => setGallery(idx),
-        },
-        [
-          el("img", { src: item.src, alt: item.thumbLabel, loading: "lazy" }),
-          el("span", { text: item.thumbLabel }),
-        ],
-      );
-      thumbButtons.push(btn);
-      return btn;
-    }),
+    { class: "dz-gallery-thumbs dz-gallery-thumbs-7", role: "tablist", "aria-label": "Hero commercial and product mockup angles" },
+    [
+      filmThumb,
+      ...GALLERY_ITEMS.map((item, idx) => {
+        const btn = el(
+          "button",
+          {
+            type: "button",
+            class: "dz-thumb",
+            role: "tab",
+            "aria-selected": "false",
+            onclick: () => setGallery(idx),
+          },
+          [
+            el("img", { src: item.src, alt: item.thumbLabel, loading: "lazy" }),
+            el("span", { text: item.thumbLabel }),
+          ],
+        );
+        thumbButtons.push(btn);
+        return btn;
+      }),
+    ],
   );
 
   const heroSection = el("section", { id: "top", class: "dz-hero" }, [
@@ -232,14 +315,7 @@ export function renderPrelaunch(step, ctrl) {
           el("span", { text: "✓ No Forced Subscription" }),
         ]),
       ]),
-      el("div", { class: "dz-hero-media" }, [
-        el("div", { class: "dz-gallery-stage" }, [
-          heroImgTag,
-          heroMainImg,
-          el("div", { class: "dz-gallery-caption-bar" }, [heroImgCap]),
-        ]),
-        thumbStrip,
-      ]),
+      el("div", { class: "dz-hero-media" }, [galleryStage, thumbStrip]),
     ]),
   ]);
 
