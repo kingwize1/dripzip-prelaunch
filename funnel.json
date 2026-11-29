@@ -1,0 +1,347 @@
+{
+  "id": "dripzip-spring-2027-prelaunch",
+  "name": "DripZip — Spring 2027 Modular Hydration Pre-Launch & Smart Reservation Funnel",
+  "slug": "dripzip-prelaunch",
+  "branding": {
+    "hidden": true
+  },
+  "meta": {
+    "brandName": "DripZip",
+    "releaseWindow": "Spring 2027",
+    "supportEmail": "kingwizemusic@gmail.com",
+    "offers": {
+      "single": {
+        "sku": "dripzip_single_early_79",
+        "name": "Early Access Single Bottle",
+        "price": 79,
+        "priceDisplay": "$79",
+        "retailDisplay": "$149",
+        "savingsDisplay": "$70",
+        "discountLabel": "47% OFF MSRP",
+        "image": "./assets/images/hero-bottle.jpg",
+        "stripeUrl": "https://buy.stripe.com/bJe6oG8hS7Z82dQ2UteUU0a",
+        "includes": [
+          "1× DripZip Ergonomic Modular Bottle",
+          "1× UV-C Smart Cleaning Cap + USB-C Cable",
+          "Priority Batch #1 Spring 2027 Delivery",
+          "Launch List Production Timeline Updates",
+          "100% Refundable Prior to Shipment"
+        ]
+      },
+      "bundle": {
+        "sku": "dripzip_bundle_early_239",
+        "name": "Complete Thermal & Filter Bundle",
+        "price": 239,
+        "priceDisplay": "$239",
+        "retailDisplay": "$349",
+        "savingsDisplay": "$110",
+        "discountLabel": "31% OFF MSRP",
+        "image": "./assets/images/thermal-pads.jpg",
+        "stripeUrl": "https://buy.stripe.com/3cI3cu69K3ISaKm1QpeUU0b",
+        "includes": [
+          "2× DripZip Ergonomic Modular Bottles + 2× UV-C Caps",
+          "2× Exchangeable Pleated Filter Modules",
+          "1× USB-C WARM Heating Pad + 1× CHILL Cooling Pad",
+          "Priority Batch #1 Spring 2027 Delivery",
+          "Launch List Updates · 100% Refundable Prior to Shipment"
+        ]
+      }
+    }
+  },
+  "theme": {
+    "primary": "#D9582F",
+    "mode": "light",
+    "radius": "16px",
+    "font": "Plus Jakarta Sans"
+  },
+  "settings": {
+    "showProgress": true,
+    "allowBack": true,
+    "persist": true,
+    "enableSwipe": true,
+    "transition": "slide"
+  },
+  "integrations": {
+    "leadEndpoint": "https://formsubmit.co/ajax/kingwizemusic@gmail.com",
+    "notifyEmail": "kingwizemusic@gmail.com"
+  },
+  "steps": [
+    {
+      "id": "prelaunch",
+      "type": "prelaunch",
+      "width": "wide",
+      "progress": false
+    },
+    {
+      "id": "q_routine",
+      "type": "choice",
+      "width": "wide",
+      "progressPct": 22,
+      "eyebrow": "STEP 1 OF 4 · DAILY ROUTINE",
+      "headline": "Where will DripZip work hardest in your day?",
+      "subtext": "Your answers tailor your Spring 2027 Early Access recommendation between the Single Bottle ($79) and Complete Bundle ($239).",
+      "next": "q_frustration",
+      "options": [
+        {
+          "id": "commute_office",
+          "label": "Daily Commute & Desk Work",
+          "value": "Daily Commute & Desk Work",
+          "icon": "💼",
+          "subtext": "Carrying daily between home, transit, and workspace",
+          "badge": "Most Common"
+        },
+        {
+          "id": "travel_active",
+          "label": "Frequent Travel & On-The-Go",
+          "value": "Frequent Travel & On-The-Go",
+          "icon": "✈️",
+          "subtext": "Airports, hotels, road trips, and unfamiliar tap water"
+        },
+        {
+          "id": "home_gym",
+          "label": "All-Day Home, Gym & Errands",
+          "value": "All-Day Home, Gym & Errands",
+          "icon": "⚡",
+          "subtext": "Wanting crisp cold or warm drinks from morning to night"
+        },
+        {
+          "id": "household_gift",
+          "label": "Sharing With Partner / Household or Gifting",
+          "value": "Partner, Household or Gifting",
+          "icon": "🎁",
+          "subtext": "Two bottles so home, office, or two people stay covered",
+          "badge": "Bundle Favorite"
+        }
+      ]
+    },
+    {
+      "id": "q_frustration",
+      "type": "multiselect",
+      "width": "wide",
+      "progressPct": 44,
+      "eyebrow": "STEP 2 OF 4 · CURRENT BOTTLE FRUSTRATIONS",
+      "headline": "What frustrates you most about the reusable bottle you use now?",
+      "subtext": "Select all that apply, then click Continue.",
+      "min": 1,
+      "max": 4,
+      "submitLabel": "Continue →",
+      "next": "q_priority",
+      "options": [
+        {
+          "id": "odor_care",
+          "label": "Hard to keep fresh & odor-free between thorough washes",
+          "icon": "🫧"
+        },
+        {
+          "id": "lukewarm",
+          "label": "Water goes lukewarm or coffee cools down by mid-afternoon",
+          "icon": "🌡️"
+        },
+        {
+          "id": "tap_taste",
+          "label": "Unpleasant tap water taste when refilling away from home",
+          "icon": "💧"
+        },
+        {
+          "id": "ergonomics",
+          "label": "Bulky, slippery shape that barely fits bags or cup holders",
+          "icon": "🎒"
+        }
+      ]
+    },
+    {
+      "id": "q_priority",
+      "type": "choice",
+      "width": "wide",
+      "progressPct": 66,
+      "eyebrow": "STEP 3 OF 4 · MODULAR CAPABILITY",
+      "headline": "Which DripZip feature matters most to you?",
+      "subtext": "Every bottle includes the UV-C cleaning cap; the Complete Bundle adds 2 exchangeable filters and both WARM & CHILL pads.",
+      "next": "q_setup",
+      "options": [
+        {
+          "id": "uvc_care",
+          "label": "UV-C Smart Cap & Easy Daily Care",
+          "value": "UV-C Smart Cap & Easy Daily Care",
+          "icon": "✨",
+          "subtext": "One-press interior freshness & wide-mouth rinse access"
+        },
+        {
+          "id": "exchangeable_filter",
+          "label": "Exchangeable Pleated Filter Module",
+          "value": "Exchangeable Pleated Filter Module",
+          "icon": "🔍",
+          "subtext": "Clear aqua inspection window & quick-release cartridge swaps"
+        },
+        {
+          "id": "thermal_pads",
+          "label": "Active WARM & CHILL Thermal Base Pads",
+          "value": "Active WARM & CHILL Thermal Base Pads",
+          "icon": "🔥",
+          "subtext": "USB-C heating & active-fan cooling docks for desk or travel",
+          "badge": "In $239 Bundle"
+        },
+        {
+          "id": "design_portability",
+          "label": "Ergonomic Grip, Design & Portability",
+          "value": "Ergonomic Grip, Design & Portability",
+          "icon": "🧭",
+          "subtext": "Sculpted sand & espresso finish built for everyday carry"
+        }
+      ]
+    },
+    {
+      "id": "q_setup",
+      "type": "choice",
+      "width": "wide",
+      "progressPct": 82,
+      "eyebrow": "STEP 4 OF 4 · SPRING 2027 EARLY ACCESS FIT",
+      "headline": "Which Early Access setup fits your routine best?",
+      "subtext": "You can still compare and switch between both options on the next screen before checkout.",
+      "next": "analyzing",
+      "options": [
+        {
+          "id": "solo_single",
+          "label": "Solo Daily Driver — 1 Bottle ($79 vs $149 Retail)",
+          "value": "Solo Daily Driver (1 Bottle)",
+          "icon": "🥤",
+          "subtext": "Save $70 · Core bottle + UV-C Smart Cleaning Cap"
+        },
+        {
+          "id": "complete_bundle",
+          "label": "Complete Thermal & Filter Bundle ($239 vs $349 Retail)",
+          "value": "Complete Thermal & Filter Bundle",
+          "icon": "📦",
+          "subtext": "Save $110 · 2 Bottles + 2 Exchangeable Filters + WARM & CHILL Pads",
+          "badge": "Best Value"
+        },
+        {
+          "id": "household_two",
+          "label": "Couple / Household or Home + Office (2 Bottles)",
+          "value": "Couple / Household Two-Bottle Set",
+          "icon": "🏡",
+          "subtext": "Keep one bottle at home and one at work — or share with a partner"
+        },
+        {
+          "id": "compare_both",
+          "label": "Show Me My Best Match & Let Me Compare Both",
+          "value": "Compare Both Options",
+          "icon": "⚖️",
+          "subtext": "Review side-by-side inclusions and lock your discount"
+        }
+      ]
+    },
+    {
+      "id": "analyzing",
+      "type": "loader",
+      "width": "wide",
+      "progress": false,
+      "eyebrow": "PERSONALIZING YOUR SPRING 2027 KIT",
+      "headline": "Matching Your DripZip Early Access Configuration...",
+      "items": [
+        "Analyzing your {{answers.q_routine}} hydration routine",
+        "Matching modules for {{answers.q_priority}}",
+        "Applying Batch #1 Early Access savings ($79 Single / $239 Bundle)",
+        "Preparing secure Stripe Checkout link for Spring 2027 delivery"
+      ],
+      "durationMs": 2200,
+      "next": "checkout"
+    },
+    {
+      "id": "checkout",
+      "type": "checkout",
+      "width": "wide",
+      "progressPct": 96,
+      "eyebrow": "EARLY ACCESS MATCH READY · BATCH #1 SPRING 2027",
+      "headline": "Select Your DripZip Early Access Kit & Lock Your Discount",
+      "subtext": "Reserve now to lock 31%–47% off Spring 2027 retail pricing. Every reservation includes production milestone emails and is 100% refundable prior to shipment.",
+      "termsNote": "Secured by Stripe Checkout (Card, Apple Pay, Google Pay, or Link). Target delivery: Spring 2027 Batch #1. 100% refundable anytime before shipping."
+    },
+    {
+      "id": "waitlist_priority",
+      "type": "choice",
+      "width": "wide",
+      "progressPct": 45,
+      "eyebrow": "SPRING 2027 LAUNCH LIST · QUICK QUESTION (1 OF 2)",
+      "headline": "What matters most to you in DripZip?",
+      "subtext": "This helps our engineering team prioritize what we share in your Launch List production updates.",
+      "next": "waitlist_form",
+      "options": [
+        {
+          "id": "wl_care",
+          "label": "Easy Care & UV-C Cap Freshness",
+          "value": "Easy Care & UV-C Cap",
+          "icon": "✨",
+          "subtext": "Keeping an everyday bottle clean with minimal friction"
+        },
+        {
+          "id": "wl_portability",
+          "label": "Portability, Grip & Everyday Design",
+          "value": "Portability & Ergonomic Design",
+          "icon": "🧭",
+          "subtext": "Commute-friendly form factor and refined sandstone finish"
+        },
+        {
+          "id": "wl_filter",
+          "label": "Exchangeable Pleated Filter Module",
+          "value": "Exchangeable Filter Module",
+          "icon": "💧",
+          "subtext": "Cleaner-tasting travel & office tap water with visible filter life"
+        },
+        {
+          "id": "wl_thermal",
+          "label": "WARM & CHILL Active Temperature Control",
+          "value": "Warm & Chill Temperature Control",
+          "icon": "🌡️",
+          "subtext": "Dedicated USB-C heating and cooling base docks"
+        }
+      ]
+    },
+    {
+      "id": "waitlist_form",
+      "type": "form",
+      "width": "wide",
+      "progressPct": 85,
+      "eyebrow": "SPRING 2027 LAUNCH LIST · STEP 2 OF 2",
+      "headline": "Get DripZip Release & Production Timeline Updates",
+      "subtext": "Enter your email below for transparent engineering milestones, test results, and first notice when Spring 2027 units ship. Zero spam, unsubscribe in one click.",
+      "submitLabel": "Join The Spring 2027 Launch List →",
+      "consent": "By joining, you agree to receive DripZip pre-launch production timeline and release emails (~2×/month). No SMS required. Unsubscribe anytime.",
+      "next": "waitlist_done",
+      "fields": [
+        {
+          "name": "name",
+          "type": "name",
+          "label": "First Name",
+          "placeholder": "e.g. Alex",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "label": "Email Address",
+          "placeholder": "you@example.com",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "waitlist_done",
+      "type": "success",
+      "width": "wide",
+      "progress": false,
+      "eyebrow": "LAUNCH LIST CONFIRMED · SPRING 2027",
+      "headline": "You’re On The DripZip Launch List, {{name}}",
+      "subtext": "Watch your inbox for engineering progress, safety validation milestones, and Spring 2027 release updates."
+    },
+    {
+      "id": "reserved_done",
+      "type": "success",
+      "width": "wide",
+      "progress": false,
+      "eyebrow": "EARLY ACCESS RESERVED · BATCH #1 SPRING 2027",
+      "headline": "Thank You! Your DripZip Early Access Spot Is Reserved",
+      "subtext": "Your Stripe checkout is complete. You’re locked in for priority Batch #1 fulfillment in Spring 2027 and enrolled in all production timeline email updates."
+    }
+  ]
+}

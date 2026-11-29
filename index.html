@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>DripZip — Modular Smart Hydration | Spring 2027 Pre-Launch &amp; Early Access</title>
+    <meta
+      name="description"
+      content="Join the DripZip Spring 2027 Launch List or reserve Early Access ($79 vs $149 retail) and the Complete Thermal & Filter Bundle ($239 vs $349 retail) with 2 bottles, 2 exchangeable filters, and Warm & Chill pads."
+    />
+    <meta property="og:title" content="DripZip — Spring 2027 Pre-Launch | Reserve Early From $79" />
+    <meta
+      property="og:description"
+      content="Sculpted ergonomic bottle with UV-C cleaning cap, exchangeable pleated filter, and USB-C Warm & Chill thermal docks. Releasing Spring 2027."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://kingwize1.github.io/dripzip-prelaunch/assets/images/hero-bottle.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./engine/styles.css" />
+    <link rel="stylesheet" href="./dripzip.css" />
+  </head>
+  <body>
+    <main class="of-stage">
+      <div id="app" class="of-root" aria-live="polite"></div>
+    </main>
+
+    <script type="module">
+      import { createFunnel } from "./engine/index.js";
+
+      const app = document.getElementById("app");
+      const params = new URLSearchParams(window.location.search);
+      const reserved = params.get("reserved");
+      const sessionId = params.get("session_id");
+
+      if (params.get("reset") === "1") {
+        localStorage.removeItem("openfunnel:v1:dripzip-prelaunch");
+      }
+
+      async function boot() {
+        const res = await fetch("./funnel.json", { cache: "no-cache" });
+        const funnel = await res.json();
+
+        const options = {
+          hideBranding: true,
+          trackEvents: false,
+          // Always open on Pre-Launch page unless returning from Stripe checkout or resuming mid-quiz explicitly
+          resume: Boolean(reserved) ? false : params.get("resume") === "1",
+          reservedOffer: reserved === "single" || reserved === "bundle" ? reserved : undefined,
+          checkoutSessionId: sessionId || undefined,
+          onEvent: (evt) => {
+            if (window.dataLayer) {
+              window.dataLayer.push({ event: `dripzip_${evt.type}`, ...evt });
+            }
+          },
+        };
+
+        createFunnel(app, funnel, options);
+      }
+
+      boot().catch((err) => {
+        console.error("Failed to initialize DripZip funnel:", err);
+        app.innerHTML =
+          '<div style="padding:56px 24px;text-align:center;color:#2B1D16;font-family:Plus Jakarta Sans,sans-serif;">Unable to load DripZip Pre-Launch experience. Please refresh the page.</div>';
+      });
+    </script>
+  </body>
+</html>

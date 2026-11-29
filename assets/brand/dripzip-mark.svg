@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="DripZip Brand Mark">
+  <defs>
+    <clipPath id="dz-drop-clip">
+      <path d="M32 5C32 5 11.5 24.4 11.5 39.2C11.5 50.6 20.7 59.5 32 59.5C43.3 59.5 52.5 50.6 52.5 39.2C52.5 24.4 32 5 32 5Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#dz-drop-clip)">
+    <!-- Upper-left Espresso half with stepped zip teeth -->
+    <path d="M0 0H64V24L51 37L45 31L36 40L42 46L33 55L27 49L14 62H0V0Z" fill="#2B1D16"/>
+    <!-- Lower-right Terracotta half -->
+    <path d="M64 29L51 42L45 36L39 42L45 48L33 60L27 54L18 63H64V29Z" fill="#D9582F"/>
+    <!-- Glacier Aqua stepped zip seam accent -->
+    <path d="M13 57.5L27 43.5L33 49.5L38.5 44L32.5 38L45 25.5L51 31.5L57 25.5" stroke="#52C5CF" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M16 60.5L27 49.5L33 55.5L43 45.5L37 39.5L45 31.5L51 37.5L60 28.5" stroke="#52C5CF" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  </g>
+</svg>
